@@ -167,6 +167,49 @@ a:hover{text-decoration:underline}
   .lecture-card{flex-direction:column;gap:12px}
   .lecture-num{width:auto}
 }
+/* ===== PPT 精读视图 ===== */
+.sl-intro-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.sl-card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:20px 24px;cursor:pointer;transition:all .2s}
+.sl-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(28,32,48,.12);border-color:var(--accent2)}
+.sl-card .sl-cno{font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:1px}
+.sl-card h3{font-size:18px;margin:6px 0 12px;color:var(--accent2)}
+.sl-cbar{height:6px;background:#ece7db;border-radius:99px;overflow:hidden}
+.sl-cbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#d99a4e);border-radius:99px}
+.sl-cprog{font-size:13px;color:var(--ink3);margin-top:8px}
+.sl-tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.sl-tab{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--ink2);cursor:pointer}
+.sl-tab:hover{border-color:var(--accent2);color:var(--accent2)}
+.sl-tab.on{background:var(--accent2);border-color:var(--accent2);color:#fff;font-weight:600}
+.sl-layout{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
+.sl-side{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);max-height:80vh;overflow-y:auto;padding:10px;position:sticky;top:64px}
+.sl-item{display:flex;gap:8px;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:13.5px;color:var(--ink2);align-items:center}
+.sl-item:hover{background:#f0f4fa}
+.sl-item.on{background:var(--accent2);color:#fff}
+.sl-item .sn{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--accent);flex:none}
+.sl-item.on .sn{color:#ffd9a8}
+.sl-item .st{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sl-item .sv{width:7px;height:7px;border-radius:50%;background:#2e9e5b;flex:none;margin-left:auto}
+.sl-main{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:22px 26px;min-width:0}
+.sl-topbar{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sl-h{font-size:20px;color:var(--accent2);font-weight:700}
+.sl-prog{font-size:13px;color:var(--ink3);margin-left:auto;white-space:nowrap}
+.sl-imgwrap{background:#14181f;border-radius:10px;overflow:hidden;margin-bottom:16px;text-align:center}
+.sl-imgwrap img{max-width:100%;display:block;margin:0 auto}
+.sl-nav{display:flex;gap:10px;align-items:center;margin:14px 0}
+.sl-btn{background:var(--accent2);color:#fff;border:none;padding:8px 18px;border-radius:8px;cursor:pointer;font-size:14px}
+.sl-btn:hover{background:#1d4368}
+.sl-btn.ghost{background:#fff;color:var(--accent2);border:1px solid var(--accent2)}
+.sl-btn.ghost:hover{background:#f0f4fa}
+.sl-btn:disabled{opacity:.35;cursor:default}
+.sl-btn.next{margin-left:auto}
+.sl-main .content.sl-analysis{border:none;box-shadow:none;padding:0;overflow-x:visible}
+.sl-analysis{border-top:1px solid var(--line);padding-top:6px}
+@media(max-width:900px){
+  .sl-layout{grid-template-columns:1fr}
+  .sl-side{position:static;max-height:200px}
+  .sl-intro-grid{grid-template-columns:1fr}
+  .sl-main{padding:16px 14px}
+}
 /* ===== 版本/关于 ===== */
 .ver-list{margin-top:10px}
 .ver-list .v{display:flex;gap:14px;border-bottom:1px solid var(--line);padding:12px 0}
@@ -193,6 +236,7 @@ a:hover{text-decoration:underline}
   <a href="#/" data-nav="home">首页</a>
   <a href="#/math" data-nav="math">数学库</a>
   <a href="#/lectures" data-nav="lectures">讲义</a>
+  <a href="#/slides" data-nav="slides">PPT精读</a>
   <a href="#/overview" data-nav="overview">概论</a>
   <a href="#/graph" data-nav="graph">公式图谱</a>
   <a href="#/quiz" data-nav="quiz">例题精解</a>
@@ -488,6 +532,14 @@ a:hover{text-decoration:underline}
   </div>
 </div>
 
+<!-- ================= 视图：PPT 精读 ================= -->
+<div class="view" id="v-slides">
+  <div class="wrap">
+    <div class="pagehead"><span class="tag">课程 PPT</span><h1>PPT 逐页精读</h1><div class="sub">8 讲课程幻灯片 · 227 页逐页精读 · 原页大图 + 一句话 / 逐步拆解 / 物理图像 / 易错点考点 · ← → 键翻页 · 进度自动保存</div></div>
+    <div id="slidesRoot">加载中…</div>
+  </div>
+</div>
+
 <!-- ================= 视图：概论 ================= -->
 <div class="view" id="v-overview">
   <div class="wrap">
@@ -553,8 +605,9 @@ a:hover{text-decoration:underline}
 <link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script>
 /* ================= 配置与版本 ================= */
-var VERSION = "2.1.8";
+var VERSION = "2.2.0";
 var CHANGELOG = [
+  ["2.2.0","新增「PPT精读」视图：8 讲课程幻灯片共 227 页逐页精读。每页 = 原页大图（点击看原图）+ 精读笔记（一句话 / 这一页在讲什么 / 逐步拆解 / 物理图像 / 易错点考点 / 承上启下），全部公式 KaTeX 渲染；左侧页码目录（已读页绿点标记）、顶部讲次切换标签、上一页/下一页按钮（末页自动衔接下一讲）、键盘 ← → 翻页；阅读进度自动保存在浏览器（localStorage），中断后点「继续」跳到第一页未读；支持深链接 #/slides/讲次/页码 直达任意一页分享。"],
   ["2.1.8","找回站点标志：顶栏恢复黑底金字的 φ 方形标（v2.0 改版时丢失），并与标题文字组成回到首页的链接；同时补上浏览器标签页图标（favicon），用同一个 φ 标。"],
   ["2.1.7","图谱交互大修：点击公式节点即「聚焦」——选中节点移到画布中央（带绿框放大），只显示它和直接相连的邻居，边在聚焦中保持绿/灰两色，点空白或「退出聚焦」按钮返回全图（修复点击后节点跑没的问题）；侧边栏公式全面 LaTeX 渲染——推导正文与注释里的公式自动识别并转成 KaTeX（不再显示原始 latex 源码）；搜索栏升级——支持编号/名称/公式/注释关键词，实时列出结果、点击直接聚焦跳转；新增 8 条亲手推导打卡（M16→M38 行波、M38→F121 含时薛定谔、F121→F123 概率流、F121→F124 连续性方程直接推、F123→F124、F121→F125 定态分解、F125→F126 定态方程、F133→F118 群速度驻相），对应边已变绿；修复脚本库（ECharts/marked/KaTeX）与数据文件加载竞态导致图谱偶发白屏的问题。"],
   ["2.1.6","公式图谱推导边第二轮全面复核（v2.1.5 之后的纠错延续）：删除 6 条错误或跳步边——对易子定义→ΔxΔp（正确链为广义不确定→ΔxΔp）、张量积→自旋态空间（自旋来自 Stern–Gerlach 实验，非张量积推论）、对称守恒律→宇称（宇称是分立对称，不属 Noether 连续对称框架）、级数解法→SL 理论、对易子→相容观测量（共同本征态来自谱定理）、谐振子能谱→相干态定义（改为占据数表象→相干态定义）；新增 5 条正确边——德布罗意→康普顿散射（光子动量假设 p=h/λ）、含时薛定谔方程→概率流密度、初值问题三步解→定态性质、德布罗意→动量算符（平面波本征态要求）、占据数表象→相干态定义；并补动量算符/自旋态空间/概率流/定态性质/宇称/CSCO 的来路说明。"],
@@ -642,7 +695,7 @@ function loadMD(path,el){
 }
 
 /* ================= 路由 ================= */
-var VIEWS = ["home","math","lectures","overview","graph","quiz","changelog","about"];
+var VIEWS = ["home","math","lectures","slides","overview","graph","quiz","changelog","about"];
 function route(){
   var h = location.hash.replace(/^#\/?/,"") || "home";
   var name = h.split("?")[0].split("/")[0];
@@ -664,6 +717,7 @@ function route(){
   if(name==="lectures"){
     // 讲义列表已静态加载，无需额外处理
   }
+  if(name==="slides"){slidesRoute(h);}
   if(name==="quiz"){quizLoad();}
   if(name==="graph"){graphInit();}
   document.querySelectorAll(".view.on .content").forEach(function(c){c.scrollTop=0;});
@@ -771,6 +825,169 @@ function backToLectureList(){
   document.getElementById("lectureContent").style.display="none";
   window.scrollTo(0,0);
 }
+
+/* ================= PPT 逐页精读 ================= */
+var SL={
+  lecs:[
+    {n:1,t:"量子力学的诞生",c:39},
+    {n:2,t:"波函数与薛定谔方程",c:39},
+    {n:3,t:"一维束缚态问题",c:33},
+    {n:4,t:"散射、隧穿与态矢量",c:31},
+    {n:5,t:"量子态、算符与测量",c:29},
+    {n:6,t:"矩阵表示与表象变换",c:14},
+    {n:7,t:"对易关系、时间演化与谐振子",c:24},
+    {n:8,t:"角动量、耦合与磁性",c:18}
+  ],
+  data:{},
+  lec:0,
+  idx:0
+};
+function slProgress(){
+  try{return JSON.parse(localStorage.getItem("qm_slides_progress")||"{}");}catch(e){return {};}
+}
+function slMark(n,num){
+  var p=slProgress();
+  var a=p[n]||(p[n]=[]);
+  if(a.indexOf(num)<0)a.push(num);
+  try{localStorage.setItem("qm_slides_progress",JSON.stringify(p));}catch(e){}
+  return p;
+}
+function slLoad(n,cb){
+  if(SL.data[n]){cb(SL.data[n]);return;}
+  fetch("content/slides/lecture-0"+n+".md").then(function(r){
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    return r.text();
+  }).then(function(t){
+    var parts=t.split(/^## /m);
+    var slides=[];
+    for(var i=1;i<parts.length;i++){
+      var m=parts[i].match(/^(\d{3}) · ([^\n]*)\n?([\s\S]*)$/);
+      if(m)slides.push({num:m[1],title:m[2].trim(),body:m[3]});
+    }
+    SL.data[n]={intro:parts[0]||"",slides:slides};
+    cb(SL.data[n]);
+  }).catch(function(e){
+    document.getElementById("slidesRoot").innerHTML='<div class="err">精读内容加载失败（lecture-0'+n+'.md）：'+esc(e.message||String(e))+'。请通过 GitHub Pages 或本地 HTTP 服务访问，<code>file://</code> 下无法读取。</div>';
+  });
+}
+function slidesRoute(h){
+  var seg=String(h).split("?")[0].split("/");
+  var n=parseInt(seg[1],10);
+  if(!(n>=1&&n<=8)){SL.lec=0;slIntro();return;}
+  slLoad(n,function(d){
+    var idx=0;
+    if(seg[2]){
+      var want=String(seg[2]).slice(0,3);
+      for(var i=0;i<d.slides.length;i++){
+        if(d.slides[i].num===want){idx=i;break;}
+      }
+    }else{
+      var seen=slProgress()[n]||[];
+      idx=0;
+      for(var j=0;j<d.slides.length;j++){
+        if(seen.indexOf(parseInt(d.slides[j].num,10))<0){idx=j;break;}
+      }
+    }
+    slGoto(n,idx);
+  });
+}
+function slIntro(){
+  var root=document.getElementById("slidesRoot");
+  var p=slProgress();
+  var h='<div class="sl-intro-grid">';
+  SL.lecs.forEach(function(L){
+    var seen=(p[L.n]||[]).length;
+    var pct=Math.round(seen/L.c*100);
+    h+='<div class="sl-card" onclick="location.hash=\'#/slides/'+L.n+'\'">'
+      +'<div class="sl-cno">第 '+L.n+' 讲 · 共 '+L.c+' 页</div>'
+      +'<h3>'+esc(L.t)+'</h3>'
+      +'<div class="sl-cbar"><i style="width:'+pct+'%"></i></div>'
+      +'<div class="sl-cprog">'+(seen>0?('已精读 '+seen+' / '+L.c+' 页 · 点击继续'):'开始逐页精读 →')+'</div>'
+      +'</div>';
+  });
+  h+='</div>';
+  root.innerHTML=h;
+}
+function slGoto(n,idx){
+  if(!SL.data[n]){location.hash="#/slides/"+n;return;}
+  var d=SL.data[n];
+  idx=Math.max(0,Math.min(idx,d.slides.length-1));
+  SL.lec=n;SL.idx=idx;
+  var s=d.slides[idx];
+  var hh="#/slides/"+n+"/"+s.num;
+  if(location.hash!==hh)history.replaceState(null,"",hh);
+  slMark(n,parseInt(s.num,10));
+  slRender();
+}
+function slRender(){
+  var n=SL.lec,d=SL.data[n],s=d.slides[SL.idx];
+  var seen=slProgress()[n]||[];
+  var root=document.getElementById("slidesRoot");
+  var h='';
+  h+='<div class="sl-tabs">';
+  h+='<button class="sl-btn ghost" onclick="location.hash=\'#/slides\'">← 全部讲次</button>';
+  SL.lecs.forEach(function(L){
+    h+='<button class="sl-tab'+(L.n===n?' on':'')+'" title="'+esc(L.t)+'" onclick="location.hash=\'#/slides/'+L.n+'\'">第'+L.n+'讲</button>';
+  });
+  h+='</div>';
+  h+='<div class="sl-layout">';
+  h+='<div class="sl-side" id="slSide">';
+  d.slides.forEach(function(x,i){
+    var v=seen.indexOf(parseInt(x.num,10))>=0;
+    h+='<div class="sl-item'+(i===SL.idx?' on':'')+'" onclick="slGoto('+n+','+i+')"><span class="sn">'+x.num+'</span><span class="st">'+esc(x.title)+'</span>'+(v&&i!==SL.idx?'<span class="sv" title="已读"></span>':'')+'</div>';
+  });
+  h+='</div>';
+  h+='<div class="sl-main">';
+  h+='<div class="sl-topbar"><span class="sl-h">'+s.num+' · '+esc(s.title)+'</span><span class="sl-prog">第 '+(SL.idx+1)+' / '+d.slides.length+' 页 · 已精读 '+seen.length+' 页</span></div>';
+  h+='<div class="sl-imgwrap"><a href="content/slides/img/L'+n+'/'+s.num+'.jpg" target="_blank" rel="noopener" title="新标签页查看原图"><img src="content/slides/img/L'+n+'/'+s.num+'.jpg" alt="第'+n+'讲 第'+s.num+'页"></a></div>';
+  h+='<div class="sl-nav" id="slNavTop"></div>';
+  h+='<div class="content sl-analysis" id="slAnalysis"></div>';
+  h+='<div class="sl-nav" id="slNavBot"></div>';
+  h+='</div></div>';
+  root.innerHTML=h;
+  var box=renderMarkdown(s.body);
+  var an=document.getElementById("slAnalysis");
+  an.innerHTML="";an.appendChild(box);
+  var lastLec=SL.lecs[SL.lecs.length-1].n;
+  ["slNavTop","slNavBot"].forEach(function(id){
+    var nb=document.getElementById(id);
+    if(!nb)return;
+    var bp=document.createElement("button");
+    bp.className="sl-btn ghost";bp.textContent="← 上一页";
+    bp.disabled=(SL.idx===0);
+    bp.onclick=slPrev;
+    var bn=document.createElement("button");
+    bn.className="sl-btn next";
+    if(SL.idx===d.slides.length-1&&n<lastLec){bn.textContent="下一讲：第"+(n+1)+"讲 →";bn.onclick=function(){location.hash="#/slides/"+(n+1);};}
+    else{bn.textContent="下一页 →";bn.disabled=(SL.idx===d.slides.length-1);bn.onclick=slNext;}
+    nb.appendChild(bp);nb.appendChild(bn);
+  });
+  var cur=document.querySelector("#slSide .sl-item.on");
+  if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:"nearest"});
+  window.scrollTo(0,0);
+}
+function slPrev(){
+  if(SL.lec&&SL.idx>0)slGoto(SL.lec,SL.idx-1);
+}
+function slNext(){
+  if(!SL.lec)return;
+  var d=SL.data[SL.lec];
+  if(!d)return;
+  if(SL.idx<d.slides.length-1)slGoto(SL.lec,SL.idx+1);
+}
+document.addEventListener("keydown",function(e){
+  var v=document.getElementById("v-slides");
+  if(!v||!v.classList.contains("on")||!SL.lec)return;
+  var tag=(e.target.tagName||"").toLowerCase();
+  if(tag==="input"||tag==="textarea"||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==="ArrowLeft"){slPrev();e.preventDefault();}
+  else if(e.key==="ArrowRight"){
+    var d=SL.data[SL.lec];
+    if(d&&SL.idx===d.slides.length-1&&SL.lec<8){location.hash="#/slides/"+(SL.lec+1);}
+    else slNext();
+    e.preventDefault();
+  }
+});
 
 /* ================= 版本 ================= */
 function renderVersion(){

@@ -11,3 +11,7 @@ __pycache__/
 
 # 本地自检截图产物（不属于交付物）
 _shots/
+
+# 本地 PPT 导出脚本与逐页提取中间稿（不属于站点交付物）
+_export_ppt.ps1
+content/slides/_src/
