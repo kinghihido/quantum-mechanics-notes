@@ -82,6 +82,47 @@ a:hover{text-decoration:underline}
 .content code{background:#f0ede4;border-radius:4px;padding:1px 6px;font-size:14px;font-family:ui-monospace,Consolas,monospace}
 .content .fref{color:var(--math);font-weight:600;background:#eef1fa;border-radius:4px;padding:1px 6px;cursor:pointer;white-space:nowrap}
 .content .fref:hover{background:#dde3f7}
+
+/* ---- 选择题自测 ---- */
+.mcqbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.mcqbar a{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 14px;font-size:13.5px;color:var(--ink2);text-decoration:none}
+.mcqbar a:hover{background:#f3efe6;text-decoration:none}
+.mcqbar a.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.mcq-summary{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin-bottom:18px;box-shadow:var(--shadow)}
+.mcq-summary .stat{font-size:14px;color:var(--ink2)}
+.mcq-summary .stat b{font-size:20px;color:var(--accent2);margin-right:2px}
+.mcq-summary .stat b.ok{color:#1e8e5a}
+.mcq-summary button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 14px;font-size:13.5px;cursor:pointer;color:var(--ink2);margin-left:2px}
+.mcq-summary button:hover{background:#f3efe6}
+.mcq-summary button.primary{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.mcq-summary button.primary:hover{background:#1d3f63}
+.mcq-q{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:22px 26px;margin-bottom:18px}
+.mcq-q .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.mcq-q .qno{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.5px}
+.mcq-q .qtag{font-size:12px;color:var(--ink2);background:#f0ede4;border-radius:99px;padding:1px 10px}
+.mcq-q .qbody{font-size:16px;line-height:1.8;margin:10px 0 14px;color:var(--ink)}
+.mcq-opt{display:block;width:100%;text-align:left;background:#faf8f2;border:1px solid var(--line);border-radius:10px;padding:11px 16px;margin:8px 0;font-size:15px;line-height:1.7;cursor:pointer;color:var(--ink);transition:border-color .12s,background .12s;font-family:inherit}
+.mcq-opt:hover{border-color:var(--accent);background:#f6f1e6}
+.mcq-opt .ol{display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:var(--accent2);color:#fff;font-size:13px;font-weight:700;margin-right:10px}
+.mcq-opt.ok{border-color:#1e8e5a;background:#eaf6ee}
+.mcq-opt.ok .ol{background:#1e8e5a}
+.mcq-opt.bad{border-color:#c0392b;background:#fbeae8}
+.mcq-opt.bad .ol{background:#c0392b}
+.mcq-opt.dim{opacity:.55}
+.mcq-q.answered .mcq-opt{cursor:default}
+.mcq-q.answered .mcq-opt:hover{border-color:var(--line)}
+.mcq-q.answered .mcq-opt.ok:hover{border-color:#1e8e5a}
+.mcq-q.answered .mcq-opt.bad:hover{border-color:#c0392b}
+.mcq-result{margin-top:14px;font-size:14.5px;font-weight:600}
+.mcq-result.ok{color:#1e8e5a}
+.mcq-result.bad{color:#c0392b}
+.mcq-exp{margin-top:12px;border-left:4px solid var(--accent);background:#f6f1e6;padding:12px 18px;border-radius:0 8px 8px 0;font-size:14.5px;line-height:1.9;color:var(--ink2)}
+.mcq-exp b{color:var(--accent2)}
+.mcq-summary-card .row{display:flex;gap:12px;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px;color:var(--ink2);flex-wrap:wrap}
+.mcq-summary-card .row b{color:var(--accent2);white-space:nowrap}
+.mcq-summary-card .row.ok b{color:#1e8e5a}
+.mcq-summary-card .row.bad b{color:#c0392b}
+.mcq-summary-card .row .ch{font-weight:600;white-space:nowrap}
 .katex-display{margin:14px 0;overflow-x:auto;overflow-y:hidden}
 /* ===== 公式图谱视图 ===== */
 .graphbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
@@ -242,6 +283,7 @@ a:hover{text-decoration:underline}
   <a href="#/math" data-nav="math">数学库</a>
   <a href="#/lectures" data-nav="lectures">讲义</a>
   <a href="#/slides" data-nav="slides">PPT精读</a>
+  <a href="#/mcq" data-nav="mcq">选择题</a>
   <a href="#/overview" data-nav="overview">概论</a>
   <a href="#/graph" data-nav="graph">公式图谱</a>
   <a href="#/quiz" data-nav="quiz">例题精解</a>
@@ -263,6 +305,7 @@ a:hover{text-decoration:underline}
         <a class="pillar" href="#/overview"><span class="no">支柱二</span><h3>量子力学概论</h3><p>一支笔串起全部模块的流畅叙事：波粒二象、波函数、方程、束缚态、算符代数、对称与演化、谐振子与相干态。公式只给编号，不打断阅读。</p></a>
         <a class="pillar" href="#/graph"><span class="no">支柱三</span><h3>公式图谱 · 001–200</h3><p>可交互的推导蛛网：点开任意公式，看它由哪些公式推出、又能推出什么；应用公式到此为止。已亲自推导的边变绿加粗，点击可回看推导记录。</p></a>
         <a class="pillar" href="#/quiz"><span class="no">支柱四</span><h3>例题精解</h3><p>每个模块一组可抄到答题纸的例题：先完整列出应用公式（带跳转），再按严谨答题规范分步求解。</p></a>
+        <a class="pillar" href="#/mcq"><span class="no">自测</span><h3>选择题自测 · 240 题</h3><p>8 讲每讲 30 题，概念辨析与计算并重：点击选项即时判分，展开带完整推导的解析；进度自动保存，错题一键回顾——期末复习的查漏工具。</p></a>
       </div>
       <div class="card path">
         <h2>推荐学习路径</h2>
@@ -270,6 +313,7 @@ a:hover{text-decoration:underline}
           <li><b>扫一遍数学库</b>（M01–M56），标记生疏的工具，用时回头查；</li>
           <li><b>通读概论</b>，不看公式细节，先把整个学科的因果链装进脑子；</li>
           <li><b>进入任一模块的例题</b>，动手算；卡在哪一步，就点公式跳进<b>图谱</b>看推导链；</li>
+          <li><b>用选择题自测</b>验收每一讲（每讲 30 题），错题回看解析里的完整推导，查漏补缺；</li>
           <li><b>回到概论</b>，此时每一处链接都成了你踩过的路。</li>
         </ol>
       </div>
@@ -545,6 +589,14 @@ a:hover{text-decoration:underline}
   </div>
 </div>
 
+<!-- ================= 视图：选择题 ================= -->
+<div class="view" id="v-mcq">
+  <div class="wrap">
+    <div class="pagehead"><span class="tag">自测</span><h1>选择题自测</h1><div class="sub">8 讲 × 30 题 · 点击选项即时判分 · 解析附完整推导 · 进度自动保存 · 错题回顾</div></div>
+    <div id="mcqRoot">加载中…</div>
+  </div>
+</div>
+
 <!-- ================= 视图：概论 ================= -->
 <div class="view" id="v-overview">
   <div class="wrap">
@@ -610,8 +662,9 @@ a:hover{text-decoration:underline}
 <link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script>
 /* ================= 配置与版本 ================= */
-var VERSION = "2.2.0";
+var VERSION = "2.3.0";
 var CHANGELOG = [
+  ["2.3.0","新增「选择题」自测视图：8 讲 × 30 题共 240 题（概念辨析、计算、材料应用三类），点击选项即时判分——正确标绿、错选标红并显示正确答案，自动展开带完整推导的解析（KaTeX 渲染）；顶部实时统计已答/正确/得分，支持「只看错题」筛选与「总结」逐题回顾；答题进度按讲保存在浏览器（localStorage），可一键清除重做；支持深链接 #/mcq/讲次 直达任意一讲；首页新增「自测」入口与学习路径第五步。"],
   ["2.2.0","新增「PPT精读」视图：8 讲课程幻灯片共 227 页逐页精读。每页 = 原页大图（点击看原图）+ 精读笔记（一句话 / 这一页在讲什么 / 逐步拆解 / 物理图像 / 易错点考点 / 承上启下），全部公式 KaTeX 渲染；左侧页码目录（已读页绿点标记）、顶部讲次切换标签、上一页/下一页按钮（末页自动衔接下一讲）、键盘 ← → 翻页；阅读进度自动保存在浏览器（localStorage），中断后点「继续」跳到第一页未读；支持深链接 #/slides/讲次/页码 直达任意一页分享。"],
   ["2.1.8","找回站点标志：顶栏恢复黑底金字的 φ 方形标（v2.0 改版时丢失），并与标题文字组成回到首页的链接；同时补上浏览器标签页图标（favicon），用同一个 φ 标。"],
   ["2.1.7","图谱交互大修：点击公式节点即「聚焦」——选中节点移到画布中央（带绿框放大），只显示它和直接相连的邻居，边在聚焦中保持绿/灰两色，点空白或「退出聚焦」按钮返回全图（修复点击后节点跑没的问题）；侧边栏公式全面 LaTeX 渲染——推导正文与注释里的公式自动识别并转成 KaTeX（不再显示原始 latex 源码）；搜索栏升级——支持编号/名称/公式/注释关键词，实时列出结果、点击直接聚焦跳转；新增 8 条亲手推导打卡（M16→M38 行波、M38→F121 含时薛定谔、F121→F123 概率流、F121→F124 连续性方程直接推、F123→F124、F121→F125 定态分解、F125→F126 定态方程、F133→F118 群速度驻相），对应边已变绿；修复脚本库（ECharts/marked/KaTeX）与数据文件加载竞态导致图谱偶发白屏的问题。"],
@@ -700,7 +753,7 @@ function loadMD(path,el){
 }
 
 /* ================= 路由 ================= */
-var VIEWS = ["home","math","lectures","slides","overview","graph","quiz","changelog","about"];
+var VIEWS = ["home","math","lectures","slides","mcq","overview","graph","quiz","changelog","about"];
 function route(){
   var h = location.hash.replace(/^#\/?/,"") || "home";
   var name = h.split("?")[0].split("/")[0];
@@ -723,6 +776,7 @@ function route(){
     // 讲义列表已静态加载，无需额外处理
   }
   if(name==="slides"){slidesRoute(h);}
+  if(name==="mcq"){mcqRoute(h);}
   if(name==="quiz"){quizLoad();}
   if(name==="graph"){graphInit();}
   document.querySelectorAll(".view.on .content").forEach(function(c){c.scrollTop=0;});
@@ -1420,6 +1474,232 @@ function loadQuiz(md){
   fetch("content/"+md.problem).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text();})
     .then(function(t){var box=renderMarkdown(t);QUIZ.loaded[md.id]=box;el.innerHTML="";el.appendChild(box);})
     .catch(function(){el.innerHTML='<div class="err">例题加载失败：'+md.problem+'</div>';});
+}
+
+/* ================= 选择题自测 ================= */
+var MCQ={
+  lecs:[
+    {n:1,t:"量子力学的诞生"},
+    {n:2,t:"波函数与薛定谔方程"},
+    {n:3,t:"一维束缚态问题"},
+    {n:4,t:"散射、隧穿与态矢量"},
+    {n:5,t:"量子态、算符与测量"},
+    {n:6,t:"矩阵表示与表象变换"},
+    {n:7,t:"对易关系、时间演化与谐振子"},
+    {n:8,t:"角动量、耦合与磁性"}
+  ],
+  cache:{},
+  cur:0
+};
+function mcqStore(){try{return JSON.parse(localStorage.getItem("qm_mcq_progress")||"{}");}catch(e){return {};}}
+function mcqSave(p){try{localStorage.setItem("qm_mcq_progress",JSON.stringify(p));}catch(e){}}
+function mcqRoute(h){
+  var parts=h.split("/");
+  var n=parseInt(parts[1],10);
+  if(!n||n<1||n>8)n=1;
+  MCQ.cur=n;
+  mcqBuild();
+}
+function mcqBuild(){
+  var root=document.getElementById("mcqRoot");
+  root.innerHTML="";
+  var bar=document.createElement("div");bar.className="mcqbar";
+  MCQ.lecs.forEach(function(L){
+    var a=document.createElement("a");
+    a.href="#/mcq/"+L.n;
+    a.textContent="第"+L.n+"讲 · "+L.t;
+    if(L.n===MCQ.cur)a.classList.add("on");
+    bar.appendChild(a);
+  });
+  root.appendChild(bar);
+  var zone=document.createElement("div");
+  root.appendChild(zone);
+  zone.innerHTML='<div style="padding:30px;color:var(--ink2)">题库加载中…</div>';
+  whenLib(["marked"],function(){
+    var n=MCQ.cur;
+    var done=function(t){
+      var qs=mcqParse(t);
+      mcqRender(zone,n,qs);
+    };
+    if(MCQ.cache[n]){done(MCQ.cache[n]);return;}
+    fetch("content/mcq/lecture-0"+n+".md").then(function(r){
+      if(!r.ok)throw new Error("HTTP "+r.status);
+      return r.text();
+    }).then(function(t){MCQ.cache[n]=t;done(t);})
+    .catch(function(e){
+      zone.innerHTML='<div class="err">题库加载失败：content/mcq/lecture-0'+n+'.md（'+e.message+'）。请通过 GitHub Pages 或本地 HTTP 服务访问本站。</div>';
+    });
+  },"题库加载等待超时：marked 库未就绪");
+}
+function mcqHtml(t){
+  var d=document.createElement("div");
+  d.innerHTML=mdToHtml(t);
+  return d;
+}
+function mcqParse(md){
+  var parts=md.split(/^## /m);
+  var qs=[];
+  parts.slice(1).forEach(function(b){
+    var lines=b.split("\n");
+    var title=lines[0].trim();
+    var tM=title.match(/第\s*(\d+)\s*题/);
+    var i=1,qLines=[];
+    while(i<lines.length&&!/^[A-D][\.．、]\s?/.test(lines[i].trim())){qLines.push(lines[i]);i++;}
+    var opts=[];
+    while(i<lines.length&&/^[A-D][\.．、]\s?/.test(lines[i].trim())){
+      var L=lines[i].trim().charAt(0);
+      opts.push({k:L,t:lines[i].trim().replace(/^[A-D][\.．、]\s?/,"")});
+      i++;
+    }
+    var ansM=b.match(/>\s*\*\*答案\*\*[：:]\s*([A-D])/);
+    var expM=b.match(/\*\*解析\*\*[：:]\s*([\s\S]*)$/);
+    var tag=title.replace(/第\s*\d+\s*题\s*/,"").replace(/^[·\s]+/,"").trim()||"题";
+    qs.push({
+      no:tM?+tM[1]:qs.length+1,
+      tag:tag,
+      body:qLines.join("\n").trim(),
+      opts:opts,
+      ans:ansM?ansM[1]:null,
+      exp:expM?expM[1].replace(/^>\s?/,"").replace(/\s+$/,""):""
+    });
+  });
+  return qs;
+}
+function mcqRender(zone,n,qs){
+  var st=mcqStore();
+  var rec=st[n]||(st[n]={sel:{}});
+  zone.innerHTML="";
+  function stats(){
+    var answered=0,correct=0,wrong=0;
+    qs.forEach(function(q){
+      if(rec.sel[q.no]){answered++;if(rec.sel[q.no]===q.ans)correct++;else wrong++;}
+    });
+    return {answered:answered,correct:correct,wrong:wrong};
+  }
+  var sum=document.createElement("div");sum.className="mcq-summary";
+  sum.innerHTML=
+    '<div class="stat">已答 <b id="mcqAnsCount">0</b> / '+qs.length+'</div>'+
+    '<div class="stat">正确 <b class="ok" id="mcqOkCount">0</b></div>'+
+    '<div class="stat">得分 <b id="mcqScore">0</b></div>'+
+    '<button id="mcqOnlyWrong">只看错题（0）</button>'+
+    '<button id="mcqShowAll" style="display:none">显示全部</button>'+
+    '<button class="primary" id="mcqSummaryBtn">总结</button>'+
+    '<button id="mcqReset">清除本讲记录</button>';
+  zone.appendChild(sum);
+  var sumBox=document.createElement("div");sumBox.id="mcqSummaryBox";
+  zone.appendChild(sumBox);
+  var list=document.createElement("div");
+  zone.appendChild(list);
+  var onlyWrong=false;
+  function paintStats(){
+    var s=stats();
+    document.getElementById("mcqAnsCount").textContent=s.answered;
+    document.getElementById("mcqOkCount").textContent=s.correct;
+    document.getElementById("mcqScore").textContent=s.answered?Math.round(s.correct/s.answered*100):0;
+    document.getElementById("mcqOnlyWrong").textContent="只看错题（"+s.wrong+"）";
+  }
+  function renderList(){
+    list.innerHTML="";
+    qs.forEach(function(q){
+      if(onlyWrong&&!(rec.sel[q.no]&&rec.sel[q.no]!==q.ans))return;
+      list.appendChild(mcqCard(q,rec));
+    });
+    if(typeof renderMathInElement==="function"){
+      renderMathInElement(list,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});
+    }
+  }
+  function mcqCard(q){
+    var card=document.createElement("div");card.className="mcq-q";
+    var chosen=rec.sel[q.no]||null;
+    var answered=!!chosen;
+    if(answered)card.classList.add("answered");
+    var head=document.createElement("div");head.className="qhead";
+    var no=document.createElement("span");no.className="qno";no.textContent="第 "+q.no+" 题";
+    var tag=document.createElement("span");tag.className="qtag";tag.textContent=q.tag;
+    head.appendChild(no);head.appendChild(tag);
+    card.appendChild(head);
+    var body=document.createElement("div");body.className="qbody";
+    body.appendChild(mcqHtml(q.body));
+    card.appendChild(body);
+    q.opts.forEach(function(o){
+      var btn=document.createElement("button");btn.className="mcq-opt";
+      var ol=document.createElement("span");ol.className="ol";ol.textContent=o.k;
+      var tx=document.createElement("span");tx.appendChild(mcqHtml(o.t));
+      btn.appendChild(ol);btn.appendChild(tx);
+      if(answered){
+        if(o.k===q.ans)btn.classList.add("ok");
+        else if(o.k===chosen)btn.classList.add("bad");
+        else btn.classList.add("dim");
+      }else{
+        btn.onclick=function(){
+          rec.sel[q.no]=o.k;
+          mcqSave(st);
+          sumBox.innerHTML="";
+          renderList();
+          paintStats();
+        };
+      }
+      card.appendChild(btn);
+    });
+    if(answered){
+      var res=document.createElement("div");
+      res.className="mcq-result "+(chosen===q.ans?"ok":"bad");
+      res.textContent=chosen===q.ans?"回答正确":"回答错误，正确答案： "+q.ans;
+      card.appendChild(res);
+      var exp=document.createElement("div");exp.className="mcq-exp";
+      exp.appendChild(mcqHtml("**解析**："+q.exp));
+      card.appendChild(exp);
+    }
+    return card;
+  }
+  renderList();
+  paintStats();
+  document.getElementById("mcqOnlyWrong").onclick=function(){
+    onlyWrong=true;
+    document.getElementById("mcqOnlyWrong").style.display="none";
+    document.getElementById("mcqShowAll").style.display="";
+    sumBox.innerHTML="";
+    renderList();
+  };
+  document.getElementById("mcqShowAll").onclick=function(){
+    onlyWrong=false;
+    document.getElementById("mcqOnlyWrong").style.display="";
+    document.getElementById("mcqShowAll").style.display="none";
+    sumBox.innerHTML="";
+    renderList();
+  };
+  document.getElementById("mcqSummaryBtn").onclick=function(){
+    if(sumBox.innerHTML){sumBox.innerHTML="";return;}
+    var s=stats();
+    var card=document.createElement("div");
+    card.className="card mcq-summary-card";
+    card.style.cssText="margin-bottom:18px;max-height:420px;overflow:auto";
+    var h=document.createElement("h3");
+    h.style.cssText="font-size:18px;color:var(--accent2);margin-bottom:10px";
+    h.textContent="第 "+n+" 讲 · 答题总结（已答 "+s.answered+" / "+qs.length+"，正确 "+s.correct+"，得分 "+(s.answered?Math.round(s.correct/s.answered*100):0)+"）";
+    card.appendChild(h);
+    qs.forEach(function(q){
+      var row=document.createElement("div");row.className="row";
+      var ch=rec.sel[q.no];
+      if(ch)row.classList.add(ch===q.ans?"ok":"bad");
+      var a=document.createElement("b");a.textContent="第 "+q.no+" 题";
+      var b=document.createElement("span");b.textContent=q.tag;
+      var c=document.createElement("span");c.className="ch";
+      c.textContent=ch?("你的答案："+ch+"　正确答案："+q.ans):("未作答　正确答案："+q.ans);
+      row.appendChild(a);row.appendChild(b);row.appendChild(c);
+      card.appendChild(row);
+    });
+    sumBox.appendChild(card);
+    sumBox.scrollIntoView({behavior:"smooth",block:"start"});
+  };
+  document.getElementById("mcqReset").onclick=function(){
+    if(confirm("确定清除第 "+n+" 讲的选择题作答记录？")){
+      var s2=mcqStore();
+      delete s2[n];
+      mcqSave(s2);
+      mcqBuild();
+    }
+  };
 }
 
 /* ================= 启动 ================= */
