@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>量子力学学习笔记 · 数理逻辑版</title>
-<meta name="description" content="《材料中的量子与统计》课程量子力学部分学习笔记：50 个知识点、课堂笔记、答疑记录。">
+<meta name="description" content="《材料中的量子与统计》课程学习笔记：量子力学 50 个知识点、公式图谱、30 章讲义与选择题自测，统计物理正则系综完整推导。">
 <meta property="og:title" content="量子力学学习笔记 · 数理逻辑版">
-<meta property="og:description" content="《材料中的量子与统计》课程量子力学部分学习笔记：50 个知识点、课堂笔记、答疑记录。">
+<meta property="og:description" content="《材料中的量子与统计》课程学习笔记：量子力学 50 个知识点、公式图谱、30 章讲义与选择题自测，统计物理正则系综完整推导。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kinghihido.github.io/quantum-mechanics-notes/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E1526'/%3E%3Ctext x='16' y='24' font-size='22' font-family='Georgia,serif' fill='%23E8B27A' text-anchor='middle'%3E%CF%86%3C/text%3E%3C/svg%3E">
@@ -287,6 +287,7 @@ a:hover{text-decoration:underline}
   <a href="#/overview" data-nav="overview">概论</a>
   <a href="#/graph" data-nav="graph">公式图谱</a>
   <a href="#/quiz" data-nav="quiz">例题精解</a>
+  <a href="#/statmech" data-nav="statmech">统计物理</a>
   <a href="#/changelog" data-nav="changelog">版本</a>
   <a href="#/about" data-nav="about">关于</a>
 </div></nav>
@@ -306,6 +307,7 @@ a:hover{text-decoration:underline}
         <a class="pillar" href="#/graph"><span class="no">支柱三</span><h3>公式图谱 · 001–200</h3><p>可交互的推导蛛网：点开任意公式，看它由哪些公式推出、又能推出什么；应用公式到此为止。已亲自推导的边变绿加粗，点击可回看推导记录。</p></a>
         <a class="pillar" href="#/quiz"><span class="no">支柱四</span><h3>例题精解</h3><p>每个模块一组可抄到答题纸的例题：先完整列出应用公式（带跳转），再按严谨答题规范分步求解。</p></a>
         <a class="pillar" href="#/mcq"><span class="no">自测</span><h3>选择题自测 · 240 题</h3><p>8 讲每讲 30 题，概念辨析与计算并重：点击选项即时判分，展开带完整推导的解析；进度自动保存，错题一键回顾——期末复习的查漏工具。</p></a>
+        <a class="pillar" href="#/statmech"><span class="no">统计物理</span><h3>正则系综完整推导 · 55 页</h3><p>从玻尔兹曼分布到 Sackur–Tetrode 公式：八个公式逐行推导、理想气体实弹检验、均分与维里、麦克斯韦分布与泻流、磁矩、量子振子与固体热容、涨落与材料应用——对照 Lecture 11–14，在线预览或下载。</p></a>
       </div>
       <div class="card path">
         <h2>推荐学习路径</h2>
@@ -633,6 +635,23 @@ a:hover{text-decoration:underline}
   </div>
 </div>
 
+<!-- ================= 视图：统计物理 ================= -->
+<div class="view" id="v-statmech">
+  <div class="wrap">
+    <div class="pagehead"><span class="tag">统计物理</span><h1>正则系综完整推导</h1><div class="sub">从玻尔兹曼分布到 Sackur–Tetrode 公式 · 对照 Lecture 11–14 课件 · 55 页整体重排版</div></div>
+    <div class="card content">
+      <p>这份笔记把正则系综的<b>八个热力学公式逐行推导</b>立稳，再用<b>单原子理想气体做实弹检验</b>，随后展开能量均分与维里定理、麦克斯韦分布与泻流、少能级系统与局域磁矩、量子振子与固体热容，最后落到能量涨落与材料科学应用（点缺陷、拉曼测温）。起点与终点咬合，无循环论证。</p>
+      <p style="margin-top:10px">
+        <a class="sl-btn" style="display:inline-block;text-decoration:none" href="content/pdf/canonical-ensemble.pdf" target="_blank" rel="noopener">⬇ 下载 / 打开 PDF（55 页）</a>
+      </p>
+      <div class="pdf-embed" style="margin-top:16px">
+        <iframe src="content/pdf/canonical-ensemble.pdf" title="正则系综完整推导 PDF" loading="lazy" style="width:100%;height:80vh;min-height:520px;border:1px solid var(--line);border-radius:10px;background:#fff"></iframe>
+      </div>
+      <p class="sub" style="margin-top:10px;color:var(--ink2);font-size:13px">若内嵌预览未显示（部分移动端浏览器不支持），请点上方按钮下载或在新标签打开。</p>
+    </div>
+  </div>
+</div>
+
 <!-- ================= 视图：版本 ================= -->
 <div class="view" id="v-changelog">
   <div class="wrap">
@@ -662,8 +681,9 @@ a:hover{text-decoration:underline}
 <link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script>
 /* ================= 配置与版本 ================= */
-var VERSION = "2.3.0";
+var VERSION = "2.4.0";
 var CHANGELOG = [
+  ["2.4.0","新增「统计物理」视图：上线《正则系综完整推导》55 页笔记（对照 Lecture 11–14），从玻尔兹曼分布到 Sackur–Tetrode 公式——八式逐行推导、理想气体实弹检验、均分与维里、麦克斯韦分布与泻流、局域磁矩、量子振子与固体热容、涨落与材料应用；页面内嵌 PDF 预览并提供下载/新窗口打开，顶栏与首页新增入口。"],
   ["2.3.0","新增「选择题」自测视图：8 讲 × 30 题共 240 题（概念辨析、计算、材料应用三类），点击选项即时判分——正确标绿、错选标红并显示正确答案，自动展开带完整推导的解析（KaTeX 渲染）；顶部实时统计已答/正确/得分，支持「只看错题」筛选与「总结」逐题回顾；答题进度按讲保存在浏览器（localStorage），可一键清除重做；支持深链接 #/mcq/讲次 直达任意一讲；首页新增「自测」入口与学习路径第五步。"],
   ["2.2.0","新增「PPT精读」视图：8 讲课程幻灯片共 227 页逐页精读。每页 = 原页大图（点击看原图）+ 精读笔记（一句话 / 这一页在讲什么 / 逐步拆解 / 物理图像 / 易错点考点 / 承上启下），全部公式 KaTeX 渲染；左侧页码目录（已读页绿点标记）、顶部讲次切换标签、上一页/下一页按钮（末页自动衔接下一讲）、键盘 ← → 翻页；阅读进度自动保存在浏览器（localStorage），中断后点「继续」跳到第一页未读；支持深链接 #/slides/讲次/页码 直达任意一页分享。"],
   ["2.1.8","找回站点标志：顶栏恢复黑底金字的 φ 方形标（v2.0 改版时丢失），并与标题文字组成回到首页的链接；同时补上浏览器标签页图标（favicon），用同一个 φ 标。"],
@@ -753,7 +773,7 @@ function loadMD(path,el){
 }
 
 /* ================= 路由 ================= */
-var VIEWS = ["home","math","lectures","slides","mcq","overview","graph","quiz","changelog","about"];
+var VIEWS = ["home","math","lectures","slides","mcq","overview","graph","quiz","statmech","changelog","about"];
 function route(){
   var h = location.hash.replace(/^#\/?/,"") || "home";
   var name = h.split("?")[0].split("/")[0];
