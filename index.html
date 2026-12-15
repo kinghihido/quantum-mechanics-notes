@@ -645,9 +645,9 @@ a:hover{text-decoration:underline}
         <div class="lecture-card" onclick="loadStatmech('canonical')">
           <div class="lecture-num">L11–14</div>
           <div class="lecture-info">
-            <h3>正则系综完整推导</h3>
-            <p>从玻尔兹曼分布到 Sackur–Tetrode 公式：八个公式逐行推导、理想气体实弹检验、均分与维里、麦克斯韦分布与泻流、局域磁矩、量子振子与固体热容、涨落与材料应用。55 页 PDF，在线预览或下载。</p>
-            <div class="lecture-tags"><span>正则系综</span><span>配分函数</span><span>Sackur–Tetrode</span><span>PDF</span></div>
+            <h3>正则系综完整推导（网页版）</h3>
+            <p>从玻尔兹曼分布到 Sackur–Tetrode 公式：八个公式逐行推导、理想气体实弹检验、均分与维里、麦克斯韦分布与泻流、局域磁矩、量子振子与固体热容、涨落与材料应用。55 页全文已转网页版，公式 KaTeX 渲染，另附 PDF 原版下载。</p>
+            <div class="lecture-tags"><span>正则系综</span><span>配分函数</span><span>Sackur–Tetrode</span><span>网页版</span></div>
           </div>
         </div>
         <div class="lecture-card" onclick="loadStatmech('landau')">
@@ -701,8 +701,9 @@ a:hover{text-decoration:underline}
 <link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script>
 /* ================= 配置与版本 ================= */
-var VERSION = "2.6.0";
+var VERSION = "2.7.0";
 var CHANGELOG = [
+  ["2.7.0","统计物理三篇笔记全部网页化：《正则系综完整推导》55 页 PDF 逐页转录为网页版（七部分全文、公式 KaTeX 渲染、表格与提示框保留），与朗道相变（L16）、巨正则系综（L17）并列于「统计物理」笔记列表，上一份/下一份直接串读；网页版顶部保留 PDF 原版下载入口。"],
   ["2.6.0","全站切换深色主题：深蓝黑底配暖金/亮蓝点缀，导航栏、卡片、表格、引用、代码块、选择题判分配色（绿/红）、推导弹窗、公式图谱（节点调色板整体提亮、标签与连线适配深底）全部重新配色，长时间阅读更护眼；PDF 内嵌预览保持白底不影响原文阅读。"],
   ["2.5.0","「统计物理」板块扩为笔记列表阅读器：在正则系综完整推导（55 页 PDF，L11–14）之外，新增朗道相变理论复习讲义（L16）与巨正则系综与粒子交换（L17）两份课堂笔记。两份 markdown 统一为站点 KaTeX 格式（行内 $…$、独立 $$…$$）与一致抬头，复用讲义阅读器样式（标题/表格/引用/公式块），支持笔记列表↔正文切换与上一份/下一份导航；巨正则原 \\(…\\)/\\[…\\] 定界符全部转换，公式无残留源码。"],
   ["2.4.0","新增「统计物理」视图：上线《正则系综完整推导》55 页笔记（对照 Lecture 11–14），从玻尔兹曼分布到 Sackur–Tetrode 公式——八式逐行推导、理想气体实弹检验、均分与维里、麦克斯韦分布与泻流、局域磁矩、量子振子与固体热容、涨落与材料应用；页面内嵌 PDF 预览并提供下载/新窗口打开，顶栏与首页新增入口。"],
@@ -930,7 +931,7 @@ function backToLectureList(){
 /* ================= 统计物理笔记 ================= */
 var STATMECH_ORDER=["canonical","landau","grand"];
 var STATMECH={
-  canonical:{type:"pdf",title:"正则系综完整推导",src:"content/pdf/canonical-ensemble.pdf"},
+  canonical:{type:"md",title:"正则系综完整推导（网页版）",src:"content/statmech/lecture-11-14-canonical-ensemble.md",pdf:"content/pdf/canonical-ensemble.pdf"},
   landau:{type:"md",title:"朗道相变理论 · 复习讲义",src:"content/statmech/lecture-16-landau-phase-transition.md"},
   grand:{type:"md",title:"第 17 讲　巨正则系综与粒子交换",src:"content/statmech/lecture-17-grand-canonical-ensemble.md"}
 };
@@ -994,6 +995,12 @@ function loadStatmech(id){
       var html=renderMarkdown(md);
       c.innerHTML="";
       c.appendChild(statmechNavBar(idx));
+      if(item.pdf){
+        var pl=document.createElement("p");
+        pl.style.cssText="margin:0 0 14px";
+        pl.innerHTML='<a class="sl-btn ghost" style="display:inline-block;text-decoration:none" href="'+item.pdf+'" target="_blank" rel="noopener">⬇ PDF 原版（55 页）</a>';
+        c.appendChild(pl);
+      }
       c.appendChild(html);
       c.appendChild(statmechNavBar(idx));
       if(typeof renderMathInElement==="function"){
