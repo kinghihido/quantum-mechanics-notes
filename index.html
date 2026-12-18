@@ -270,11 +270,34 @@ a:hover{text-decoration:underline}
 .sl-btn.next{margin-left:auto}
 .sl-main .content.sl-analysis{border:none;box-shadow:none;padding:0;overflow-x:visible}
 .sl-analysis{border-top:1px solid var(--line);padding-top:6px}
+/* ===== 课件 PPTX 原版下载 ===== */
+.pptdl{margin-top:30px}
+.pptdl-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.pptdl-head h2{font-size:19px;color:var(--accent)}
+.pptdl-head .pd-sub{font-size:13px;color:var(--ink3)}
+.pptdl-note{font-size:13px;color:var(--ink3);margin-bottom:14px}
+.pptdl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.pptdl-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px 20px;text-decoration:none;transition:all .2s;position:relative}
+.pptdl-card:hover{transform:translateY(-2px);border-color:var(--accent2);box-shadow:0 8px 24px rgba(0,0,0,.45);text-decoration:none}
+.pptdl-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.pptdl-no{font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:1px;font-family:ui-monospace,Consolas,monospace}
+.pptdl-tag{font-size:11.5px;padding:2px 9px;border-radius:99px;border:1px solid}
+.pptdl-tag.q{color:var(--accent);border-color:rgba(224,164,88,.5);background:rgba(224,164,88,.1)}
+.pptdl-tag.s{color:#7fb0e8;border-color:rgba(79,134,198,.55);background:rgba(79,134,198,.12)}
+.pptdl-dl{margin-left:auto;font-size:12.5px;color:var(--accent2);white-space:nowrap}
+.pptdl-card:hover .pptdl-dl{text-decoration:underline}
+.pptdl-card h3{font-size:16.5px;color:var(--ink);margin:0 0 4px}
+.pptdl-card:hover h3{color:var(--accent2)}
+.pptdl-sub{font-size:13px;color:var(--ink2);margin:0 0 8px}
+.pptdl-meta{font-size:12px;color:var(--ink3)}
+.pptdl-mini{display:inline-block;background:#1c2434;border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:12.5px;color:var(--accent2);text-decoration:none}
+.pptdl-mini:hover{border-color:var(--accent2);background:#232c3e;text-decoration:none}
 @media(max-width:900px){
   .sl-layout{grid-template-columns:1fr}
   .sl-side{position:static;max-height:200px}
   .sl-intro-grid{grid-template-columns:1fr}
   .sl-main{padding:16px 14px}
+  .pptdl-grid{grid-template-columns:1fr}
 }
 /* ===== 版本/关于 ===== */
 .ver-list{margin-top:10px}
@@ -328,7 +351,7 @@ a:hover{text-decoration:underline}
         <a class="pillar" href="#/graph"><span class="no">支柱三</span><h3>公式图谱 · 001–200</h3><p>可交互的推导蛛网：点开任意公式，看它由哪些公式推出、又能推出什么；应用公式到此为止。已亲自推导的边变绿加粗，点击可回看推导记录。</p></a>
         <a class="pillar" href="#/quiz"><span class="no">支柱四</span><h3>例题精解</h3><p>每个模块一组可抄到答题纸的例题：先完整列出应用公式（带跳转），再按严谨答题规范分步求解。</p></a>
         <a class="pillar" href="#/mcq"><span class="no">自测</span><h3>选择题自测 · 240 题</h3><p>8 讲每讲 30 题，概念辨析与计算并重：点击选项即时判分，展开带完整推导的解析；进度自动保存，错题一键回顾——期末复习的查漏工具。</p></a>
-        <a class="pillar" href="#/statmech"><span class="no">统计物理</span><h3>统计物理 · 十章讲义与检验</h3><p>正则系综八式推导、理想气体、均分与泻流、磁矩与振子、固体热容、涨落与材料应用、朗道相变（L16）、巨正则系综（L17）——重组为十章，节级目录跳转，每章 8 道检验题即时判分，公式统一 KaTeX 渲染，另附 55 页 PDF 原版下载。</p></a>
+        <a class="pillar" href="#/statmech"><span class="no">统计物理</span><h3>统计物理 · 十章讲义与检验</h3><p>正则系综八式推导、理想气体、均分与泻流、磁矩与振子、固体热容、涨落与材料应用、朗道相变（L16）、巨正则系综（L17）——重组为十章，节级目录跳转，每章 8 道检验题即时判分，公式统一 KaTeX 渲染，另附 55 页 PDF 原版与 L11–L16 课件 PPTX 原版下载。</p></a>
       </div>
       <div class="card path">
         <h2>推荐学习路径</h2>
@@ -607,8 +630,56 @@ a:hover{text-decoration:underline}
 <!-- ================= 视图：PPT 精读 ================= -->
 <div class="view" id="v-slides">
   <div class="wrap">
-    <div class="pagehead"><span class="tag">课程 PPT</span><h1>PPT 逐页精读</h1><div class="sub">8 讲课程幻灯片 · 227 页逐页精读 · 原页大图 + 一句话 / 逐步拆解 / 物理图像 / 易错点考点 · ← → 键翻页 · 进度自动保存</div></div>
+    <div class="pagehead"><span class="tag">课程 PPT</span><h1>PPT 逐页精读</h1><div class="sub">8 讲课程幻灯片 · 227 页逐页精读 · 原页大图 + 一句话 / 逐步拆解 / 物理图像 / 易错点考点 · ← → 键翻页 · 进度自动保存 · 页底附 L9–L16 课件 PPTX 原版下载</div></div>
     <div id="slidesRoot">加载中…</div>
+    <div class="pptdl" id="pptDownload">
+      <div class="pptdl-head"><h2>课件原版下载 · PPTX</h2><span class="pd-sub">《材料中的量子与统计》王江涛 · PKU MSE</span></div>
+      <p class="pptdl-note">与知识库「量子与统计」同步的 7 份课堂课件原版（Lecture 9、11–16），点击卡片直接下载，可用 PowerPoint / WPS 打开。L9 属量子力学部分（对应讲义第 18 章·全同粒子），L11–L16 属统计物理部分（对应本站统计物理十章讲义）。</p>
+      <div class="pptdl-grid">
+        <a class="pptdl-card" href="content/pptx/Lecture9.pptx" download>
+          <div class="pptdl-top"><span class="pptdl-no">Lecture 9</span><span class="pptdl-tag q">量子力学</span><span class="pptdl-dl">⬇ 下载 PPTX</span></div>
+          <h3>全同粒子与交换对称性</h3>
+          <p class="pptdl-sub">不可分辨性 · 交换算符 · 玻色子与费米子 · 泡利不相容 · 斯莱特行列式</p>
+          <div class="pptdl-meta">19 页 · 1.2 MB</div>
+        </a>
+        <a class="pptdl-card" href="content/pptx/Lecture11.pptx" download>
+          <div class="pptdl-top"><span class="pptdl-no">Lecture 11</span><span class="pptdl-tag s">统计物理</span><span class="pptdl-dl">⬇ 下载 PPTX</span></div>
+          <h3>微观状态与微正则系综</h3>
+          <p class="pptdl-sub">微观状态与统计描述 · 孤立系统 · 微正则分布 · 熵的统计意义</p>
+          <div class="pptdl-meta">21 页 · 1.7 MB</div>
+        </a>
+        <a class="pptdl-card" href="content/pptx/Lecture12.pptx" download>
+          <div class="pptdl-top"><span class="pptdl-no">Lecture 12</span><span class="pptdl-tag s">统计物理</span><span class="pptdl-dl">⬇ 下载 PPTX</span></div>
+          <h3>正则系综与玻耳兹曼分布</h3>
+          <p class="pptdl-sub">由热源导出正则分布 · 配分函数与单粒子分布 · 能量涨落</p>
+          <div class="pptdl-meta">20 页 · 1.3 MB</div>
+        </a>
+        <a class="pptdl-card" href="content/pptx/Lecture13.pptx" download>
+          <div class="pptdl-top"><span class="pptdl-no">Lecture 13</span><span class="pptdl-tag s">统计物理</span><span class="pptdl-dl">⬇ 下载 PPTX</span></div>
+          <h3>经典气体的统计应用</h3>
+          <p class="pptdl-sub">理想气体与麦克斯韦速度分布 · 能量均分与自由度 · 熵与化学势</p>
+          <div class="pptdl-meta">19 页 · 1.3 MB</div>
+        </a>
+        <a class="pptdl-card" href="content/pptx/Lecture14.pptx" download>
+          <div class="pptdl-top"><span class="pptdl-no">Lecture 14</span><span class="pptdl-tag s">统计物理</span><span class="pptdl-dl">⬇ 下载 PPTX</span></div>
+          <h3>固体热容与局域磁矩</h3>
+          <p class="pptdl-sub">量子振子与爱因斯坦模型 · 晶格振动与德拜模型 · 局域磁矩热平衡</p>
+          <div class="pptdl-meta">18 页 · 1.9 MB</div>
+        </a>
+        <a class="pptdl-card" href="content/pptx/Lecture15.pptx" download>
+          <div class="pptdl-top"><span class="pptdl-no">Lecture 15</span><span class="pptdl-tag s">统计物理</span><span class="pptdl-dl">⬇ 下载 PPTX</span></div>
+          <h3>相互作用系统与相变</h3>
+          <p class="pptdl-sub">实际气体与相互作用 · 协同有序与平均场 · 正则分布数值抽样</p>
+          <div class="pptdl-meta">19 页 · 1.9 MB</div>
+        </a>
+        <a class="pptdl-card" href="content/pptx/Lecture16.pptx" download>
+          <div class="pptdl-top"><span class="pptdl-no">Lecture 16</span><span class="pptdl-tag s">统计物理</span><span class="pptdl-dl">⬇ 下载 PPTX</span></div>
+          <h3>朗道相变理论</h3>
+          <p class="pptdl-sub">自由能偏微分推导 · 四次连续模型与伊辛特例 · 实验指数与一级共存</p>
+          <div class="pptdl-meta">14 页 · 0.7 MB</div>
+        </a>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -665,6 +736,16 @@ a:hover{text-decoration:underline}
         <a class="sl-btn ghost" style="display:inline-block;text-decoration:none" href="content/pdf/canonical-ensemble.pdf" target="_blank" rel="noopener">⬇ 正则系综 PDF 原版（55 页，对应第 1–8 章）</a>
         <span style="color:var(--ink3);font-size:13px">点击章节进入正文；左侧目录可跳转到任意小节；章末附本章检验。</span>
       </p>
+      <p style="margin:0 0 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--ink3)">
+        <span>课件原版 PPTX：</span>
+        <a class="pptdl-mini" href="content/pptx/Lecture11.pptx" download title="Lecture 11 · 微观状态与微正则系综（21 页）">L11 ⬇</a>
+        <a class="pptdl-mini" href="content/pptx/Lecture12.pptx" download title="Lecture 12 · 正则系综与玻耳兹曼分布（20 页）">L12 ⬇</a>
+        <a class="pptdl-mini" href="content/pptx/Lecture13.pptx" download title="Lecture 13 · 经典气体的统计应用（19 页）">L13 ⬇</a>
+        <a class="pptdl-mini" href="content/pptx/Lecture14.pptx" download title="Lecture 14 · 固体热容与局域磁矩（18 页）">L14 ⬇</a>
+        <a class="pptdl-mini" href="content/pptx/Lecture15.pptx" download title="Lecture 15 · 相互作用系统与相变（19 页）">L15 ⬇</a>
+        <a class="pptdl-mini" href="content/pptx/Lecture16.pptx" download title="Lecture 16 · 朗道相变理论（14 页）">L16 ⬇</a>
+        <a href="#/slides" style="font-size:12.5px">全部课件下载（含 L9）→</a>
+      </p>
       <div class="lecture-list" id="statmechList"></div>
     </div>
     <div id="statmechContent" style="display:none"></div>
@@ -700,8 +781,9 @@ a:hover{text-decoration:underline}
 <link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script>
 /* ================= 配置与版本 ================= */
-var VERSION = "2.8.1";
+var VERSION = "2.9.0";
 var CHANGELOG = [
+  ["2.9.0","课件 PPTX 原版上线：知识库「量子与统计」的 7 份课堂课件（Lecture 9 全同粒子与交换对称性、L11 微观状态与微正则系综、L12 正则系综与玻耳兹曼分布、L13 经典气体的统计应用、L14 固体热容与局域磁矩、L15 相互作用系统与相变、L16 朗道相变理论）原版文件入驻 content/pptx/。「PPT精读」页新增下载卡片区（讲次、主题、页数、大小一目了然，点击即下，进入逐页精读时自动收起不扰阅读）；「统计物理」列表页新增 L11–L16 快捷下载签，悬停可见各讲主题。"],
   ["2.8.1","第 7 章（固体热容）正文嵌入六处短补注（辅导问答中验证有效的讲法，非折叠块）：模式计数补一维势箱同源热身（边界条件→格点→数球，T³ 的 3 在数球时已埋下）；9N/ω_D³ 系数拆成 9=3×3（3 个方向 × ω² 积分的 3）；母积分后钉死“谱不动、窗口动”（g 与温度无关，T 只在前置因子与上限）；高温极限注明两模型打平而非谁更准；T³ 物理图像补占据峰在最便宜模式、贡献峰在 2.82kT（维恩峰值同源）、234 与数数估 3 的差别（玻色尾巴）；爱因斯坦指数冻结处对比隧穿指数（概率随能量 vs 波幅随空间，统计与波动出身不同）。"],
   ["2.8.0","统计物理重组为十章讲义：朗道相变（L16）与巨正则系综（L17）并入正则系综笔记，原七部分拆分重排为十章（量子振子与固体热容各自独立成章），跨章引用全部改指新章号；章内新增粘性目录侧栏，点击跳转到任意小节并随滚动高亮（移动端折叠为顶部目录块）；每章章末新增 8 道单选检验题（共 80 题，概念+计算，即时判分、解析 KaTeX 渲染、只看错题、进度按章保存）；支持深链接 #/statmech/章号；原 55 页 PDF 保留下载（对应第 1–8 章）。"],
   ["2.7.0","统计物理三篇笔记全部网页化：《正则系综完整推导》55 页 PDF 逐页转录为网页版（七部分全文、公式 KaTeX 渲染、表格与提示框保留），与朗道相变（L16）、巨正则系综（L17）并列于「统计物理」笔记列表，上一份/下一份直接串读；网页版顶部保留 PDF 原版下载入口。"],
@@ -1237,6 +1319,8 @@ function slLoad(n,cb){
 function slidesRoute(h){
   var seg=String(h).split("?")[0].split("/");
   var n=parseInt(seg[1],10);
+  var pd=document.getElementById("pptDownload");
+  if(pd)pd.style.display=(n>=1&&n<=8)?"none":"";
   if(!(n>=1&&n<=8)){SL.lec=0;slIntro();return;}
   slLoad(n,function(d){
     var idx=0;
